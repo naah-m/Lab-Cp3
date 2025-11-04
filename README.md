@@ -13,5 +13,5 @@ Este projeto cria um ambiente de desenvolvimento completo usando Docker Compose,
 
 ### 1. Clone o Repositório
 ```bash
-git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
-cd SEU-REPOSITORIO
+git clone https://github.com/naah-m/Lab-Cp3.git
+cd Lab-Cp3
