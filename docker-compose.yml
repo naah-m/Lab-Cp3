@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  dimdim-mysql:
+    image: mysql/mysql-server:latest
+    container_name: dimdim-mysql
+    networks:
+      - dimdim-network
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpass
+      - MYSQL_DATABASE=dimdimdb
+      - MYSQL_USER=dimuser
+      - MYSQL_PASSWORD=dimpass
+    volumes:
+      - db-data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: dimdim-phpmyadmin
+    networks:
+      - dimdim-network
+    ports:
+      - "8080:80"
+    environment:
+      - PMA_HOST=dimdim-mysql 
+      - PMA_USER=dimuser
+      - PMA_PASSWORD=dimpass
+    depends_on:
+      - dimdim-mysql
+
+  app:
+    build: ./backend 
+    container_name: dimdim-php-app
+    networks:
+      - dimdim-network
+    ports:
+      - "80:80"
+    volumes:
+      - ./backend:/var/www/html 
+    depends_on:
+      - dimdim-mysql
+
+networks:
+  dimdim-network:
+    driver: bridge
+
+volumes:
+  db-data:
